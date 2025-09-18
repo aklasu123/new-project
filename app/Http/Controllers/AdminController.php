@@ -13,10 +13,11 @@ use App\Models\Post;
 class AdminController extends Controller
 {
     public function index(){
-        $post = Post::count();
+        $postCount = Post::count();
         $user = User::count();
-        $userType = User::count();
+        
         if (Auth::user()) 
+
         {
            $post=Post::all();
 
@@ -28,7 +29,7 @@ class AdminController extends Controller
             }
 
             else if ($usertype == 'admin') {
-                return view('admin.adminhome',compact('user','userType','post'));
+                return view('admin.adminhome',compact('user','postCount'));
             }
 
             else{
@@ -38,6 +39,7 @@ class AdminController extends Controller
     }
 
     public function homepage(){
+        
         $post = Post::all();
         return view('home.homepage',compact('post'));
      }

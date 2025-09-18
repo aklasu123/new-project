@@ -29,7 +29,7 @@
                                     <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
                                         Total Number of Post
                                     </div>
-                                    <div class="h5 mb-0 font-weight-bold text-gray-800">{{$post}}</div>
+                                    <div class="h5 mb-0 font-weight-bold text-gray-800">{{$postCount}}</div>
                                 </div>
                                 <div class="col-auto">
                                     <i class="fas fa-dollar-sign card-icon text-success"></i>
@@ -39,23 +39,7 @@
                     </div>
                 </div>
                 
-                <div class="col-xl-3 col-md-6 mb-4">
-                    <div class="card dashboard-card border-left-info">
-                        <div class="card-body">
-                            <div class="row align-items-center">
-                                <div class="col">
-                                    <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
-                                        Total Number of Admin
-                                    </div>
-                                    <div class="h5 mb-0 font-weight-bold text-gray-800">{{$userType}}</div>
-                                </div>
-                                <div class="col-auto">
-                                    <i class="fas fa-clipboard-list card-icon text-info"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+               
                 
                 
             
