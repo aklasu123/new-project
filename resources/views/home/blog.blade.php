@@ -1,6 +1,6 @@
 <div class="row text-black">
 @empty($post)
-<h1>hello</h1>
+<h1>WELCOME TO USER'S PAGE</h1>
 @else
 
 
