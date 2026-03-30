@@ -13,10 +13,11 @@ use App\Models\Post;
 class AdminController extends Controller
 {
     public function index(){
-        $post = Post::count();
+        $postCount = Post::count();
         $user = User::count();
-        $userType = User::count();
+        
         if (Auth::user()) 
+
         {
            $post=Post::all();
 
@@ -28,7 +29,7 @@ class AdminController extends Controller
             }
 
             else if ($usertype == 'admin') {
-                return view('admin.adminhome',compact('user','userType','post'));
+                return view('admin.adminhome',compact('user','postCount'));
             }
 
             else{
@@ -37,14 +38,7 @@ class AdminController extends Controller
         }
     }
 
-    public function homepage(){
-        $post = Post::all();
-        return view('home.homepage',compact('post'));
-     }
- 
-     public function post_page(){
-         return view('admin.post_page');
-     }
+   
  
      public function add_post(Request $request){
         
@@ -136,17 +130,8 @@ class AdminController extends Controller
          return redirect()->back();
      }
  
-     public function post_details($id){
- 
-         $post=Post::find($id);
- 
-         return view('home.post_details',compact('post'));
-     }
- 
-     public function create_post(){
- 
-         return view('home.create_post');
-     }
+     
+     
  
      public function user_post(Request $request){
  
@@ -191,12 +176,7 @@ class AdminController extends Controller
          return redirect()->back();
      }
  
-     public function my_post(){
-         $user=Auth::user();
-         $userid=$user->id;
-         $data=Post::where('user_id','=',$userid)->get();
-         return view('home.my_post',compact('data'));
-     }
+    
  
      public function delete($id){
      
@@ -207,10 +187,7 @@ class AdminController extends Controller
          return redirect()->back()->with('message','Post deleted Successfully');
      } 
  
-     public function update_page(Request $request,$id){
-         $data = Post::find($id);
-         return view('home.update_page',compact('data'));
-     }
+    
  
      public function update_post_data(Request $request,$id){
          $data = Post::find($id);
@@ -236,13 +213,7 @@ class AdminController extends Controller
          return redirect()->back()->with('message','Post updated Successfully');
      }
 
-     public function results(Request $request){
-        $post = Post::where('title','like', '%' . request('query'). '%' )->get();
-       
-       return view('home.results')->with('post',$post)
-                                  ->with('title','search results:'. request('query'))
-                                  ->with('query',request('query'));
-   }
+     
  }
  
  
